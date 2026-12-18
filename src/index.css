@@ -1,0 +1,379 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02050d;
+  color: #f8fafc;
+}
+
+.app-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.aurora-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.content-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Aurora Materializing Frosted Card */
+.auth-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 26px;
+  border-radius: 18px;
+  background: rgba(14, 30, 48, 0.36);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 38px rgba(45, 212, 191, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  animation: auroraForm 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+/* Top-to-bottom aurora scanline on entry */
+.aurora-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 60px;
+  top: -60px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 245, 160, 0),
+    rgba(126, 252, 224, 0.45),
+    rgba(0, 245, 160, 0)
+  );
+  pointer-events: none;
+  animation: scanDown 1.3s ease-out forwards;
+}
+
+@keyframes auroraForm {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0 round 18px);
+    transform: translateY(16px) scale(0.95);
+    filter: blur(14px) brightness(1.8);
+  }
+  65% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0 round 18px);
+    filter: blur(2px) brightness(1.15);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0 round 18px);
+    transform: translateY(0) scale(1);
+    filter: blur(0) brightness(1);
+  }
+}
+
+@keyframes scanDown {
+  0% { top: -60px; opacity: 1; }
+  100% { top: 115%; opacity: 0; }
+}
+
+/* Error Storm State */
+.auth-card.card-error {
+  background: rgba(58, 12, 22, 0.48);
+  border-color: rgba(255, 65, 95, 0.85);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 48px rgba(255, 40, 75, 0.45),
+    inset 0 0 22px rgba(255, 50, 80, 0.25);
+  animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.auth-card.card-error .primary-btn {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.8), rgba(190, 18, 60, 0.85));
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-9px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-6px); }
+  72% { transform: translateX(5px); }
+}
+
+/* Success Dissolve into Aurora Light */
+.auth-card.card-dissolve {
+  pointer-events: none;
+  animation: dissolveToSky 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes dissolveToSky {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0) brightness(1);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translateY(-6px) scale(1.03);
+    filter: blur(2px) brightness(2);
+    box-shadow: 0 0 65px rgba(126, 252, 224, 0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) scale(1.08);
+    filter: blur(20px) brightness(2.8);
+  }
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.card-header h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.card-header p {
+  font-size: 0.8rem;
+  color: rgba(226, 232, 240, 0.65);
+  margin-top: 4px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.field-wrap {
+  position: relative;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(8, 16, 30, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.auth-form input::placeholder {
+  color: rgba(203, 213, 225, 0.5);
+}
+
+.auth-form input:focus {
+  border-color: rgba(110, 231, 183, 0.75);
+  background: rgba(8, 16, 30, 0.75);
+  box-shadow: 0 0 16px rgba(45, 212, 191, 0.28);
+}
+
+.pass-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.pass-wrap input {
+  padding-right: 36px;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 11px;
+  background: none;
+  border: none;
+  color: rgba(203, 213, 225, 0.6);
+  cursor: pointer;
+  display: flex;
+}
+
+.error-text {
+  color: #ff8599;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* Primary Button with Shimmer Sweep */
+.primary-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 4px;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.55), rgba(56, 189, 248, 0.55));
+  cursor: pointer;
+  transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+}
+
+.primary-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  animation: btnShimmer 3.2s infinite;
+}
+
+@keyframes btnShimmer {
+  0% { left: -120%; }
+  45%, 100% { left: 160%; }
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.78), rgba(56, 189, 248, 0.78));
+  box-shadow: 0 6px 24px rgba(45, 212, 191, 0.35);
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 12px;
+  color: rgba(203, 213, 225, 0.5);
+  font-size: 0.75rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.oauth-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px;
+  border-radius: 10px;
+  background: rgba(8, 16, 30, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  font-size: 0.83rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.oauth-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(110, 231, 183, 0.4);
+}
+
+.toggle-text {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: rgba(203, 213, 225, 0.68);
+}
+
+.toggle-text button {
+  background: none;
+  border: none;
+  color: #7efce0;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 3px;
+}
+
+/* Welcome Screen */
+.welcome-screen {
+  text-align: center;
+  margin-bottom: 12vh;
+  animation: welcomeFade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes welcomeFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.welcome-screen h1 {
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55), 0 0 32px rgba(126, 252, 224, 0.35);
+}
+
+.signout-btn {
+  margin-top: 18px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(15, 28, 46, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(248, 250, 252, 0.9);
+  font-size: 0.8rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.signout-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.45);
+}
